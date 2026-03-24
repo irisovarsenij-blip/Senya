@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уход за проектором | Экспертное руководство</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --dark-color: #1e293b;
+            --light-bg: #f8fafc;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--dark-color);
+            background-color: var(--light-bg);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        nav {
+            background: #fff;
+            padding: 0.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            min-height: 60vh;
+        }
+
+        .page {
+            display: none; /* Скрываем все страницы по умолчанию */
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block; /* Показываем только активную */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 0.5rem;
+        }
+
+        .tip-card {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .author-box {
+            text-align: center;
+            background: #e2e8f0;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 2px dashed var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .warning {
+            background-color: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Мир Проекторов</h1>
+    <p>Профессиональный взгляд на домашнюю технику</p>
+</header>
+
+<nav id="main-nav">
+    <a onclick="showPage('home')" id="link-home" class="active">Главная</a>
+    <a onclick="showPage('deep-clean')" id="link-deep-clean">Тех. обслуживание</a>
+    <a onclick="showPage('faq')" id="link-faq">Вопросы и ответы</a>
+    <a onclick="showPage('about')" id="link-about">Об авторе</a>
+</nav>
+
+<div class="container">
+    
+    <div id="home" class="page active">
+        <section id="maintenance">
+            <h2>Правильное обслуживание</h2>
+            <div class="tip-card">
+                <h3>Регулярная чистка фильтров</h3>
+                <p>Пыль — главный враг проектора. Забитые фильтры приводят к перегреву, что сокращает срок службы лампы вдвое. Проверяйте и чистите их каждые 100-200 часов работы.</p>
+            </div>
+            <div class="tip-card">
+                <h3>Уход за линзой</h3>
+                <p>Никогда не трогайте линзу руками. Используйте только специальные салфетки из микрофибры и профессиональные чистящие средства для оптики.</p>
+            </div>
+        </section>
+
+        <section id="usage">
+            <h2>Рекомендации по эксплуатации</h2>
+            <ul>
+                <li><strong>Дайте ему остыть:</strong> Никогда не выключайте проектор из розетки сразу после завершения работы.</li>
+                <li><strong>Режим "Эко":</strong> Использование эконом-режима увеличивает ресурс лампы на 30-50%.</li>
+                <li><strong>Свободное пространство:</strong> Обеспечьте минимум 50 см для циркуляции воздуха.</li>
+            </ul>
+        </section>
+    </div>
+
+    <div id="deep-clean" class="page">
+        <section>
+            <h2>Продвинутое обслуживание</h2>
+            <p>Если ваш проектор начал шуметь сильнее обычного или на изображении появились пятна, базовой чистки фильтров недостаточно.</p>
+            
+            <div class="info-grid">
+                <div>
+                    <h3>Внутренняя чистка</h3>
+                    <p>Раз в 1-2 года рекомендуется отдавать устройство в сервис для продувки сжатым воздухом внутренних каналов и цветового колеса (для DLP-проекторов).</p>
+                </div>
+                <div>
+                    <h3>Замена термопасты</h3>
+                    <p>В некоторых мощных моделях используется термопаста на чипах. Со временем она сохнет, что ведет к перегреву электроники.</p>
+                </div>
+            </div>
+
+            <div class="warning">
+                <strong>Внимание:</strong> Самостоятельная разборка проектора лишает вас гарантии и может быть опасна из-за высокого напряжения в блоке розжига лампы!
+            </div>
+        </section>
+    </div>
+
+    <div id="faq" class="page">
+        <section>
+            <h2>Часто задаваемые вопросы</h2>
+            <div class="faq-item">
+                <strong>Вопрос: Сколько на самом деле живет лампа?</strong>
+                <p>Ответ: В среднем от 2000 до 5000 часов. В Эко-режиме современные лампы могут служить до 10 000 часов.</p>
+            </div>
+            <div class="faq-item">
+                <strong>Вопрос: Можно ли использовать проектор вместо телевизора на весь день?</strong>
+                <p>Ответ: Технически — да, но это невыгодно. Для дневного просмотра лучше подходят лазерные модели, так как обычные лампы быстро выработают ресурс.</p>
+            </div>
+            <div class="faq-item">
+                <strong>Вопрос: Почему появились желтые пятна на экране?</strong>
+                <p>Ответ: Это признак подгорания поляризационных фильтров или матрицы из-за перегрева. Срочно проверьте систему охлаждения!</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="about" class="page">
+        <section>
+            <h2>Об авторе</h2>
+            <div class="author-box">
+                <h3 style="color: var(--dark-color); margin-top: 0;">Создан Ирисовым Арсением Александровичем</h3>
+                <p>Данный ресурс посвящен популяризации правильного обращения с высокотехнологичной техникой. Моя цель — помочь пользователям избежать дорогостоящего ремонта через простые и понятные инструкции.</p>
+                <p><em>"Техника любит заботу, и она ответит вам качественной картинкой на долгие годы."</em></p>
+            </div>
+        </section>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Руководство по эксплуатации проекторов | Все права защищены.
+</footer>
+
+<script>
+    function showPage(pageId) {
+        // Скрываем все страницы
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+
+        // Убираем активный класс у ссылок
+        const links = document.querySelectorAll('nav a');
+        links.forEach(link => link.classList.remove('active'));
+
+        // Показываем нужную страницу
+        document.getElementById(pageId).classList.add('active');
+        
+        // Делаем ссылку активной
+        document.getElementById('link-' + pageId).classList.add('active');
+
+        // Прокрутка вверх при смене страницы
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
